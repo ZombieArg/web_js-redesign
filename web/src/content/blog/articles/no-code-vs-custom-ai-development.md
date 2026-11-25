@@ -1,14 +1,3 @@
-<!--
-ANTES DE FUSIONAR
-Estas notas no usan frontmatter YAML: el parser lo publicaría como texto.
-datePublished y dateModified están en src/content/blog/data.ts
-(entrada no-code-vs-desarrollo-a-medida-ia y su bloque en).
-Valor provisorio, en los dos idiomas: "FECHA_A_CONFIRMAR"
-Reemplazarlo por el día del merge (YYYY-MM-DD) antes de fusionar.
-No es una fecha ISO: no se emite en JSON-LD ni en el sitemap.
-Este comentario no se publica.
--->
-
 The no-code vs custom development question is usually framed as a choice between two paths. In practice there are three: the visual workflow platform, the product that comes ready to configure and the software built for your process. This guide compares them on the same terms: process fit, integration, data control, maintenance and total cost.
 
 It's written from an engineering point of view for the people who have to decide: CTOs and IT, operations or innovation managers at mid-sized companies who have built or received a proposal and aren't sure which path will serve them two or three years out. It also explains when you don't need to build at all.

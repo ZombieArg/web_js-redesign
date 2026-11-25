@@ -1,14 +1,3 @@
-<!--
-ANTES DE FUSIONAR
-Estas notas no usan frontmatter YAML: el parser lo publicaría como texto.
-datePublished y dateModified están en src/content/blog/data.ts
-(entrada no-code-vs-desarrollo-a-medida-ia y su bloque en).
-Valor provisorio, en los dos idiomas: "FECHA_A_CONFIRMAR"
-Reemplazarlo por el día del merge (YYYY-MM-DD) antes de fusionar.
-No es una fecha ISO: no se emite en JSON-LD ni en el sitemap.
-Este comentario no se publica.
--->
-
 La discusión de no-code vs desarrollo a medida suele plantearse como una elección entre dos caminos, cuando en realidad hay tres: la plataforma de flujos visuales, el producto que ya viene armado y el software hecho para tu proceso. Esta nota los compara con la misma vara: ajuste al proceso, integración, control de los datos, mantenimiento y costo total.
 
 Está escrita desde la ingeniería y para quien tiene que decidir: CTOs y gerentes de sistemas, operaciones o innovación de empresas medianas que ya armaron o recibieron una propuesta y no saben qué les conviene en un horizonte de dos o tres años. También explica cuándo no hace falta desarrollar.
