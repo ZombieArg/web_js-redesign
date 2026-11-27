@@ -11,3 +11,8 @@ export const MetaPixel = dynamic(
   () => import("@/components/analytics/MetaPixel").then((mod) => mod.MetaPixel),
   { ssr: false },
 );
+
+export const GoogleAnalytics = dynamic(
+  () => import("@/components/analytics/GoogleAnalytics").then((mod) => mod.GoogleAnalytics),
+  { ssr: false },
+);
