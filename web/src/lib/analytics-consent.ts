@@ -1,25 +1,17 @@
 import posthog from "posthog-js";
-import { POSTHOG_KEY } from "@/lib/constants";
+import { GA_MEASUREMENT_ID, POSTHOG_KEY } from "@/lib/constants";
 import { hasAnalyticsConsent } from "@/lib/consent";
 import { clearPersistedAttribution, flushAttribution } from "@/lib/tracking";
 
-const VENDOR_COOKIE = /^(?:_fbp|_fbc|fr|ph_.+)$/;
+const VENDOR_COOKIE = /^(?:_fbp|_fbc|fr|ph_.+|__ph_.+|_ga(?:_.+)?|_gid|_gat(?:_.+)?|_gcl_.+)$/;
 const META_STORAGE_KEYS = ["lastExternalReferrer", "lastExternalReferrerTime"];
 
-/**
- * Persistencia según consentimiento.
- * Sin aceptación: memory + disable_persistence, que en posthog-js no escribe
- * cookies ni localStorage/sessionStorage y borra lo que hubiera quedado.
- * La grabación de sesiones queda apagada en los dos estados.
- */
-export function analyticsPersistence() {
-  const granted = hasAnalyticsConsent();
-  return {
-    granted,
-    persistence: granted ? ("localStorage+cookie" as const) : ("memory" as const),
-    disable_persistence: !granted,
-    disable_session_recording: true as const,
-  };
+function gaDisableKey() {
+  return `ga-disable-${GA_MEASUREMENT_ID}`;
+}
+
+function setGaDisabled(disabled: boolean) {
+  (window as unknown as Record<string, boolean>)[gaDisableKey()] = disabled;
 }
 
 function expireCookie(name: string) {
@@ -33,7 +25,12 @@ function expireCookie(name: string) {
   }
 }
 
-/** Borra cookies y almacenamiento de Meta y PostHog. No toca dv_consent. */
+function isVendorStorageKey(key: string) {
+  return key.startsWith("ph_") || key.startsWith("__ph_") || key.includes("posthog")
+    || key.startsWith("_ga") || key.startsWith("_gcl");
+}
+
+/** Borra cookies y almacenamiento de Meta, PostHog y GA4. No toca dv_consent. */
 export function clearVendorTrackingStorage() {
   if (typeof window === "undefined") return;
   try {
@@ -51,7 +48,7 @@ export function clearVendorTrackingStorage() {
       const keys: string[] = [];
       for (let index = 0; index < store.length; index += 1) {
         const key = store.key(index);
-        if (key && (key.startsWith("ph_") || key.includes("posthog"))) keys.push(key);
+        if (key && isVendorStorageKey(key)) keys.push(key);
       }
       for (const key of keys) store.removeItem(key);
       if (store === window.localStorage) {
@@ -64,20 +61,47 @@ export function clearVendorTrackingStorage() {
   clearPersistedAttribution();
 }
 
-/** Aplica el modo de persistencia actual. No inicia la grabación de sesiones. */
+/**
+ * Corta PostHog y GA4 y borra lo que hayan guardado.
+ * No llama a set_config: eso puede volver a pedir flags o surveys.
+ */
+export function stopVendorCapture() {
+  if (typeof window === "undefined") return;
+  setGaDisabled(true);
+  if (typeof window.fbq === "function") {
+    window.fbq("consent", "revoke");
+  }
+  if (POSTHOG_KEY && posthog.__loaded) {
+    try {
+      posthog.config.capture_pageleave = false;
+      posthog.config.autocapture = false;
+      posthog.config.disable_persistence = true;
+      posthog.opt_out_capturing();
+    } catch {
+      // Si PostHog no llega a cortar, igual se borra el almacenamiento.
+    }
+  }
+  clearVendorTrackingStorage();
+}
+
+/** Aplica el consentimiento actual. No inicia la grabación de sesiones. */
 export function applyAnalyticsConsent() {
   if (typeof window === "undefined") return;
-  const options = analyticsPersistence();
-  if (typeof window.fbq === "function") {
-    window.fbq("consent", options.granted ? "grant" : "revoke");
+  if (!hasAnalyticsConsent()) {
+    stopVendorCapture();
+    return;
   }
-  if (options.granted) flushAttribution();
+  setGaDisabled(false);
+  if (typeof window.fbq === "function") {
+    window.fbq("consent", "grant");
+  }
+  flushAttribution();
   if (POSTHOG_KEY && posthog.__loaded) {
     posthog.set_config({
-      persistence: options.persistence,
-      disable_persistence: options.disable_persistence,
+      persistence: "localStorage+cookie",
+      disable_persistence: false,
       disable_session_recording: true,
+      capture_pageleave: true,
     });
   }
-  if (!options.granted) clearVendorTrackingStorage();
 }
