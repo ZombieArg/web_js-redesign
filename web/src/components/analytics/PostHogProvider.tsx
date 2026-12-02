@@ -1,39 +1,36 @@
 "use client";
 
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 import posthog from "posthog-js";
 import { POSTHOG_HOST, POSTHOG_KEY } from "@/lib/constants";
-import { captureEvent } from "@/lib/analytics";
-import { analyticsPersistence, applyAnalyticsConsent, clearVendorTrackingStorage } from "@/lib/analytics-consent";
+import { captureEvent, captureGaEvent } from "@/lib/analytics";
+import { applyAnalyticsConsent, stopVendorCapture } from "@/lib/analytics-consent";
 import { hasAnalyticsConsent, subscribeConsent } from "@/lib/consent";
 import { attributionContext, pageContext, rememberEntryCta, rememberServiceInterest, updateTouches } from "@/lib/tracking";
 
 /**
- * Medición del sitio (feedback SEO/GEO ítem 11). Se usa PostHog, no GTM/GA4.
- *
- * - Sin NEXT_PUBLIC_POSTHOG_KEY no se inicializa ni se carga nada: en local
- *   y en cualquier entorno sin la key, el sitio no manda un solo evento.
- * - capture_pageview va en "manual" porque con App Router + next-intl el
- *   pageview automático de posthog-js no ve los cambios de ruta del lado
- *   cliente. Se dispara acá con el pathname real (ya resuelto por locale).
+ * PostHog solo se inicializa con dv_consent === "granted".
+ * Sin NEXT_PUBLIC_POSTHOG_KEY, o antes de aceptar, no hay init ni requests
+ * a PostHog (ni ingesta ni assets). El pageview es manual: con App Router
+ * el automático no ve los cambios de ruta.
  */
 function initPostHog() {
-  if (!POSTHOG_KEY || typeof window === "undefined") return false;
-  const { granted, persistence, disable_persistence, disable_session_recording } = analyticsPersistence();
+  if (!POSTHOG_KEY || typeof window === "undefined" || !hasAnalyticsConsent()) return false;
   if (!posthog.__loaded) {
     posthog.init(POSTHOG_KEY, {
       api_host: POSTHOG_HOST,
       capture_pageview: false,
       capture_pageleave: true,
       person_profiles: "identified_only",
-      persistence,
-      disable_persistence,
-      disable_session_recording,
+      persistence: "localStorage+cookie",
+      disable_session_recording: true,
     });
   }
-  // Por si la init igual dejó una clave: sin consentimiento no puede quedar almacenamiento de PostHog.
-  if (!granted) clearVendorTrackingStorage();
+  // Una revocación previa puede haber dejado el opt-out guardado.
+  if (posthog.has_opted_out_capturing()) {
+    posthog.opt_in_capturing({ captureEventName: false });
+  }
   return true;
 }
 
@@ -41,14 +38,10 @@ function PageviewTracker() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  useEffect(() => subscribeConsent(() => {
-    applyAnalyticsConsent();
-  }), []);
-
-  useEffect(() => {
+  const capturePage = useCallback(() => {
     updateTouches();
     if (!initPostHog()) {
-      if (!hasAnalyticsConsent()) clearVendorTrackingStorage();
+      if (!hasAnalyticsConsent()) stopVendorCapture();
       return;
     }
     if (pageContext(pathname).page_type === "servicio") {
@@ -61,8 +54,19 @@ function PageviewTracker() {
     posthog.capture("$pageview", {
       $current_url: window.location.origin + pathname + (query ? `?${query}` : ""),
     });
-    if (!analyticsPersistence().granted) clearVendorTrackingStorage();
   }, [pathname, searchParams]);
+
+  useEffect(() => subscribeConsent(() => {
+    const alreadyLoaded = posthog.__loaded;
+    const granted = hasAnalyticsConsent();
+    applyAnalyticsConsent();
+    // La navegación ya manda el pageview. Acá solo el alta del consentimiento.
+    if (granted && !alreadyLoaded) capturePage();
+  }), [capturePage]);
+
+  useEffect(() => {
+    capturePage();
+  }, [capturePage]);
 
   useEffect(() => {
     function trackClick(event: MouseEvent) {
@@ -78,6 +82,20 @@ function PageviewTracker() {
       const link = target.closest<HTMLAnchorElement>("a[href]");
       if (!link) return;
       const href = link.getAttribute("href") ?? "";
+      if (href.includes("wa.me/") || href.includes("api.whatsapp.com/")) {
+        const location = link.dataset.contactLocation
+          ?? link.dataset.ctaLocation
+          ?? (link.closest("header") ? "header" : link.closest("footer") ? "footer" : "body");
+        // page_path, lang y page_type entran por captureEvent / captureGaEvent.
+        const properties = {
+          channel: "whatsapp",
+          location,
+          cta_location: link.dataset.ctaLocation ?? location,
+          cta_section: link.dataset.ctaSection ?? null,
+        };
+        captureEvent("whatsapp_click", properties);
+        captureGaEvent("whatsapp_click", properties);
+      }
       const channel = link.dataset.contactChannel;
       if (link.dataset.postSlug && link.dataset.postCategory && /^\/(?:en\/)?blog\/[^/]+\/?$/.test(href)) {
         captureEvent("blog_post_click", {

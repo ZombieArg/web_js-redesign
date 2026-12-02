@@ -10,7 +10,7 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { PostHogProvider } from "@/components/analytics/PostHogProvider";
-import { CookieBanner, MetaPixel } from "@/components/consent/ClientOnlyWidgets";
+import { CookieBanner, GoogleAnalytics, MetaPixel } from "@/components/consent/ClientOnlyWidgets";
 import { ConsentProvider } from "@/components/consent/ConsentProvider";
 import { buildOrgNode, buildWebsiteNode } from "@/lib/seo/graphs/org";
 import "../globals.css";
@@ -72,6 +72,7 @@ export default async function LocaleLayout({
             <Toaster position="top-right" />
             <Suspense fallback={null}>
               <PostHogProvider />
+              <GoogleAnalytics />
               <MetaPixel />
             </Suspense>
           </ConsentProvider>
