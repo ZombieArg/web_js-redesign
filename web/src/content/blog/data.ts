@@ -165,14 +165,24 @@ export const blogPosts: BlogItem[] = [
     breadcrumbTitle: "No-code vs desarrollo a medida",
     excerpt: "No-code vs desarrollo a medida: criterios para elegir el camino de tu proyecto de IA según proceso, integraciones y mantenimiento.",
     lead: "Una plataforma no-code alcanza cuando el proceso es estándar y necesitás validar rápido. Un producto armado conviene cuando tu caso es el caso común que ese producto ya resuelve. El desarrollo a medida se justifica cuando el proceso es propio, hay que integrarse con tus sistemas o no podés quedar atado a un proveedor.",
-    category: "proveedores", authors: ["eduardo"], readingMinutes: 11, translationStatus: "pending",
-    // Oculta en producción hasta una próxima tanda; el preview la sigue mostrando.
+    category: "proveedores", authors: ["eduardo"], readingMinutes: 11, translationStatus: "live",
     // publishedAt 2026-10-27 (BLOG_PUBLICATION_DATE) y modifiedAt 2026-10-31:
     // Valor histórico. No se emite: la fecha publicada es datePublished/dateModified.
-    ...publicationFor(), modifiedAt: "2026-10-31", isPublished: false,
-    // Sigue oculta (isPublished: false) y sin fecha. No publicar ni cargar una fecha.
-    datePublished: null,
-    dateModified: null,
+    ...publicationFor(), modifiedAt: "2026-10-31",
+    // Confirmada. dateModified = datePublished.
+    datePublished: "2026-11-25",
+    dateModified: "2026-11-25",
+    en: {
+      slug: "no-code-vs-custom-ai-development",
+      title: "No-Code vs Custom AI Development: How to Decide (and When You Don't Need to Build)",
+      seoTitle: "No-Code vs Custom AI Development: How to Decide",
+      breadcrumbTitle: "No-code vs custom AI development",
+      excerpt: "No-code, packaged product or custom AI? Compare time to validate, process fit, integrations, data control, maintenance and total cost before you sign.",
+      lead: "A no-code platform is enough when the process is standard and you need to validate quickly. A packaged product makes sense when your case is the common case that product already solves. Custom development is justified when the process is particular to your business, it has to integrate with your systems or you can't afford to be locked into one vendor.",
+      // Confirmada. dateModified = datePublished.
+      datePublished: "2026-11-25",
+      dateModified: "2026-11-25",
+    },
   },
 ];
 

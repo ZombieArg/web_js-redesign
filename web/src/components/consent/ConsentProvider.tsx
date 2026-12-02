@@ -20,7 +20,7 @@ export function ConsentProvider({ children }: { children: ReactNode }) {
     const previous = readConsent()?.value ?? null;
     writeConsent(value);
     setBannerOpen(false);
-    // Recargar corta el píxel ya inyectado y vuelve a iniciar PostHog en memoria.
+    // Recargar corta PostHog, GA4 y el píxel ya inyectados.
     if (previous === "granted" && value === "denied") window.location.reload();
   }, []);
 
