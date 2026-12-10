@@ -55,17 +55,17 @@ export const blogPosts: BlogItem[] = [
   {
     slug: "como-elegir-consultora-inteligencia-artificial",
     title: "Cómo elegir una consultora de IA para tu empresa: criterios, preguntas y señales de alerta",
-    seoTitle: "Cómo elegir una consultora de inteligencia artificial",
+    seoTitle: "Cómo elegir una consultora de IA: 7 criterios",
     breadcrumbTitle: "Cómo elegir una consultora de IA",
-    excerpt: "Criterios, preguntas para hacer antes de firmar y señales de alerta para elegir una consultora de IA. Sin rankings ni promesas: cómo evaluar con evidencia.",
+    excerpt: "Elegir una consultora de IA: 7 criterios con la prueba que pedir, 10 preguntas para mandar antes de firmar y señales de alerta. Para empresas de Argentina.",
     lead: "Elegir una consultora de IA es verificar cuatro cosas: casos en producción, no demos; un método para pasar del diagnóstico a la implementación; claridad sobre quién es dueño del código y de los datos; y cómo se mide el resultado. Si una consultora no puede mostrarte las cuatro con evidencia, seguí buscando.",
     category: "proveedores", authors: ["juanma"], readingMinutes: 11, translationStatus: "live",
     // publishedAt 2026-10-27 (BLOG_PUBLICATION_DATE) y modifiedAt 2026-10-31:
     // Valor histórico. No se emite: la fecha publicada es datePublished/dateModified.
     ...publicationFor(), modifiedAt: "2026-10-31",
-    // Confirmada. dateModified = datePublished.
+    // Confirmada. datePublished queda; dateModified del refresh.
     datePublished: "2026-10-31",
-    dateModified: "2026-10-31",
+    dateModified: "2026-12-11",
     en: {
       slug: "how-to-choose-ai-consulting-firm",
       title: "How to Choose an AI Consulting Firm: 7 Criteria and the Questions to Ask Before You Sign",
@@ -81,17 +81,17 @@ export const blogPosts: BlogItem[] = [
   {
     slug: "agente-de-ia-vs-chatbot",
     title: "Agente de IA vs chatbot: diferencias reales y cómo decidir qué necesita tu empresa",
-    seoTitle: "Agente de IA vs chatbot: diferencias y cómo decidir",
+    seoTitle: "Agente de IA vs chatbot: cuál necesita tu empresa",
     breadcrumbTitle: "Agente de IA vs chatbot",
-    excerpt: "Un chatbot responde; un agente de IA resuelve un paso del proceso. Cinco criterios para decidir qué necesita tu empresa y cuándo alcanza con un chatbot.",
+    excerpt: "Un chatbot responde; un agente de IA consulta tu sistema y ejecuta una acción. 5 criterios para decidir cuál necesita tu empresa y cuándo basta un chatbot.",
     lead: "Un chatbot responde preguntas; un agente de IA resuelve un paso del proceso: consulta una fuente de verdad y ejecuta una acción, como agendar o cargar un pedido. Si solo necesitás informar, alcanza con un chatbot. Si alguien de tu equipo hace de puente entre un canal y un sistema, necesitás un agente.",
     category: "agentes", authors: ["juanma", "eduardo"], readingMinutes: 10, translationStatus: "live",
     // publishedAt 2026-10-27 (BLOG_PUBLICATION_DATE) y modifiedAt 2026-10-31:
     // Valor histórico. No se emite: la fecha publicada es datePublished/dateModified.
     ...publicationFor(), modifiedAt: "2026-10-31",
-    // Confirmada. dateModified = datePublished.
+    // Confirmada. datePublished queda; dateModified del refresh.
     datePublished: "2026-10-31",
-    dateModified: "2026-10-31",
+    dateModified: "2026-12-11",
     en: {
       slug: "ai-agent-vs-chatbot",
       title: "AI agent vs chatbot: the real differences and how to decide what your company needs",
