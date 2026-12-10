@@ -1,7 +1,7 @@
 import type { TranslationStatus } from "../types";
 import { NOINDEX_ALL } from "@/lib/constants";
 
-export type BlogCategory = "proveedores" | "agentes" | "implementacion";
+export type BlogCategory = "proveedores" | "agentes" | "implementacion" | "industria";
 
 export interface BlogCopy {
   slug: string;
@@ -184,6 +184,78 @@ export const blogPosts: BlogItem[] = [
       dateModified: "2026-11-25",
     },
   },
+  {
+    slug: "inteligencia-artificial-en-prepagas",
+    title: "Inteligencia artificial en prepagas: qué automatizar primero y cómo empezar",
+    seoTitle: "IA en prepagas: qué automatizar primero",
+    breadcrumbTitle: "Inteligencia artificial en prepagas",
+    excerpt: "Qué procesos de una prepaga conviene automatizar primero, qué ya hizo el mercado argentino y qué exige la ley con los datos de salud.",
+    lead: "En una prepaga conviene automatizar primero las consultas repetitivas del afiliado (estado de trámites, facturas, cartilla) y después reintegros y autorizaciones, con auditoría humana. Son procesos administrativos, de alto volumen y con antecedentes en el mercado argentino. Los actos clínicos no se automatizan, y los datos de salud tienen protección especial por ley.",
+    category: "industria", authors: ["juanma", "eduardo"], readingMinutes: 13, translationStatus: "live",
+    isPublished: true,
+    // Confirmada. dateModified = datePublished.
+    datePublished: "2026-12-11",
+    dateModified: "2026-12-11",
+    en: {
+      slug: "artificial-intelligence-in-prepaid-health-plans",
+      title: "Artificial intelligence in prepaid health plans: what to automate first and how to start",
+      seoTitle: "AI in Prepaid Health Plans: Where to Start",
+      breadcrumbTitle: "AI in prepaid health plans",
+      excerpt: "Which processes a prepaid health plan should automate first, what the Argentine market has already done, and what the law requires when health data is involved.",
+      lead: "In a prepaid health plan (*prepaga*), automate first the repetitive member requests (request status, invoices, provider directory), then reimbursements and authorizations, with human review. These are administrative, high-volume processes with precedents in the Argentine market. Clinical acts are not automated, and health data has special protection under the law.",
+      // Confirmada. dateModified = datePublished.
+      datePublished: "2026-12-11",
+      dateModified: "2026-12-11",
+    },
+  },
+  {
+    slug: "inteligencia-artificial-en-seguros",
+    title: "Inteligencia artificial en seguros: dónde aplicarla primero en siniestros, productores y atención",
+    seoTitle: "IA en seguros: siniestros, productores y atención",
+    breadcrumbTitle: "Inteligencia artificial en seguros",
+    excerpt: "Qué procesos de una aseguradora conviene automatizar primero, qué ya hizo el mercado argentino en siniestros y productores, y qué espera la SSN.",
+    lead: "En una aseguradora conviene automatizar primero la autogestión del asegurado (póliza, cupones, estado del siniestro) y la denuncia guiada con fotos, y después el cotizador para productores y la preliquidación de daños simples, siempre con supervisión humana. Son procesos de alto volumen, con antecedentes en el mercado argentino y que no exigen reemplazar el core.",
+    category: "industria", authors: ["juanma", "eduardo"], readingMinutes: 14, translationStatus: "live",
+    isPublished: true,
+    // Confirmada. dateModified = datePublished.
+    datePublished: "2026-12-11",
+    dateModified: "2026-12-11",
+    en: {
+      slug: "artificial-intelligence-in-insurance",
+      title: "Artificial intelligence in insurance: where to apply it first in claims, agents and customer service",
+      seoTitle: "AI in Insurance: Claims, Agents and Service",
+      breadcrumbTitle: "AI in insurance",
+      excerpt: "Which insurer processes to automate first, what the Argentine market has already done in claims and agent service, and what the regulator expects.",
+      lead: "At an insurer, automate first policyholder self-service (policy, payment slips, claim status) and guided claims filing with photos, then the quoting tool for insurance agents and preliminary settlement of simple damage, always with human supervision. These are high-volume processes with precedents in the Argentine market, and they don't require replacing the core system.",
+      // Confirmada. dateModified = datePublished.
+      datePublished: "2026-12-11",
+      dateModified: "2026-12-11",
+    },
+  },
+  {
+    slug: "ia-para-concesionarias",
+    title: "IA para concesionarias: qué automatizar primero en ventas, posventa y planes de ahorro",
+    seoTitle: "IA para concesionarias: qué automatizar primero",
+    breadcrumbTitle: "IA para concesionarias",
+    excerpt: "Qué conviene automatizar primero en una concesionaria: leads, posventa, entregas y planes de ahorro, con casos argentinos y cómo integrarlo al CRM y al DMS.",
+    lead: "La IA para concesionarias rinde más cuando se aplica primero a la atención y calificación de leads y al recontacto de posventa con turnos de taller, conectados al CRM y al DMS. Después vienen los avisos de estado de entrega y patentamiento y la explicación de la cuota del plan de ahorro. El límite no es la IA: es la integración con los sistemas que ya usás.",
+    category: "industria", authors: ["juanma", "eduardo"], readingMinutes: 13, translationStatus: "live",
+    isPublished: true,
+    // Confirmada. dateModified = datePublished.
+    datePublished: "2026-12-11",
+    dateModified: "2026-12-11",
+    en: {
+      slug: "ai-for-car-dealerships",
+      title: "AI for car dealerships: what to automate first in sales, after-sales and savings plans",
+      seoTitle: "AI for Car Dealerships: What to Automate First",
+      breadcrumbTitle: "AI for car dealerships",
+      excerpt: "What to automate first in a car dealership: leads, after-sales, deliveries and savings plans, with Argentine cases and how to connect it to your CRM and DMS.",
+      lead: "AI for car dealerships pays off most when it's applied first to lead response and qualification and to after-sales follow-up with service appointments, connected to the CRM and the DMS. Next come delivery and registration status notices and explaining the auto savings plan installment. The real limit is integration with the systems you already use.",
+      // Confirmada. dateModified = datePublished.
+      datePublished: "2026-12-11",
+      dateModified: "2026-12-11",
+    },
+  },
 ];
 
 const CONFIRMED_ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?$/;
@@ -208,11 +280,13 @@ export const blogCategoryLabels: Record<BlogCategory, string> = {
   proveedores: "Evaluar proveedores",
   agentes: "Agentes y asistentes",
   implementacion: "Implementación",
+  industria: "IA por industria",
 };
 const blogCategoryLabelsEn: Record<BlogCategory, string> = {
   proveedores: "Evaluating vendors",
   agentes: "AI agents and assistants",
   implementacion: "Implementation",
+  industria: "AI by industry",
 };
 export function blogCategoryLabel(locale: string, category: BlogCategory) {
   return locale === "en" ? blogCategoryLabelsEn[category] : blogCategoryLabels[category];
@@ -221,6 +295,7 @@ export const blogCategoryTrackingValue: Record<BlogCategory, string> = {
   proveedores: "evaluar-proveedores",
   agentes: "agentes-asistentes",
   implementacion: "implementacion",
+  industria: "ia-por-industria",
 };
 
 export const blogAuthors = {

@@ -9,6 +9,7 @@ const categoryTrackingValue: Record<BlogCategory, string> = {
   proveedores: "evaluar-proveedores",
   agentes: "agentes-asistentes",
   implementacion: "implementacion",
+  industria: "ia-por-industria",
 };
 
 export function BlogDirectory({ posts, locale = "es" }: { posts: BlogItem[]; locale?: string }) {
@@ -19,12 +20,14 @@ export function BlogDirectory({ posts, locale = "es" }: { posts: BlogItem[]; loc
       { label: "Evaluating vendors", value: "proveedores", trackingValue: "evaluar-proveedores" },
       { label: "AI agents and assistants", value: "agentes", trackingValue: "agentes-asistentes" },
       { label: "Implementation", value: "implementacion", trackingValue: "implementacion" },
+      { label: "AI by industry", value: "industria", trackingValue: "ia-por-industria" },
     ]
     : [
       { label: "Todas", value: "todas", trackingValue: "todas" },
       { label: "Evaluar proveedores", value: "proveedores", trackingValue: "evaluar-proveedores" },
       { label: "Agentes y asistentes", value: "agentes", trackingValue: "agentes-asistentes" },
       { label: "Implementación", value: "implementacion", trackingValue: "implementacion" },
+      { label: "IA por industria", value: "industria", trackingValue: "ia-por-industria" },
     ];
   const [filter, setFilter] = useState<BlogCategory | "todas">("todas");
   const visible = filter === "todas" ? posts : posts.filter((post) => post.category === filter);
