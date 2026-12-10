@@ -73,7 +73,7 @@ Four issues decide whether an AI project at a dealership works or stays a test.
 
 - **Integration.** According to the same Autologica survey in Latin America, one manager summed up that a tool that doesn't fit into the “natural workflow” duplicates tasks and ends up abandoned. If the agent doesn't write to the CRM, the salesperson re-enters everything.
 - **Personal data.** [Law 25.326](https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm) governs your customers' data: national ID, address, financing and vehicle use. In Autologica's regional survey, 25% cited data security and privacy as a difficulty.
-- **Liability to the customer.** The rulings in Cipolletti (first instance, Aug 13, 2026), Córdoba (49th Court, published Mar 12, 2026) and Dolores (2022) show that the dealership is liable together with the manufacturer or the plan administrator. Reporting the status of a plan, a delivery or a repair leaves a record of what was communicated. This is not legal advice ([AI in insurance](/en/blog/artificial-intelligence-in-insurance)).
+- **Liability to the customer.** The rulings in Cipolletti (first instance, Aug 13, 2026), Córdoba (49th Court, published Mar 12, 2026) and Dolores (2022) show that the dealership is liable together with the manufacturer or the plan administrator. Reporting the status of a plan, a delivery or a repair leaves a record of what was communicated. This is not legal advice (AI in insurance).
 - **The sales team.** The Autologica survey says AI isn't seen as a threat to jobs in a business that is still very “human.”
 
 ## How to start without changing your DMS

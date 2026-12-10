@@ -73,7 +73,7 @@ Cuatro temas definen si un proyecto de IA en una concesionaria funciona o queda 
 
 - **Integración.** Según la misma encuesta de Autologica en Latinoamérica, un gerente resumió que una herramienta que no entra en el «flujo natural de trabajo» duplica tareas y termina abandonada. Si el agente no escribe en el CRM, el vendedor vuelve a cargar todo.
 - **Datos personales.** La [Ley 25.326](https://servicios.infoleg.gob.ar/infolegInternet/anexos/60000-64999/64790/texact.htm) rige los datos de tus clientes: DNI, domicilio, financiación y uso del vehículo. En la encuesta regional de Autologica, el 25% mencionó la seguridad y la privacidad de datos como dificultad.
-- **Responsabilidad ante el cliente.** Los fallos de Cipolletti (primera instancia, 13/08/2026), Córdoba (49.ª Nominación, publicado el 12/03/2026) y Dolores (2022) muestran que la concesionaria responde junto con la fábrica o la administradora. Informar el estado de un plan, una entrega o una reparación deja registro de lo que se comunicó. Esto no es asesoramiento legal ([inteligencia artificial en seguros](/blog/inteligencia-artificial-en-seguros)).
+- **Responsabilidad ante el cliente.** Los fallos de Cipolletti (primera instancia, 13/08/2026), Córdoba (49.ª Nominación, publicado el 12/03/2026) y Dolores (2022) muestran que la concesionaria responde junto con la fábrica o la administradora. Informar el estado de un plan, una entrega o una reparación deja registro de lo que se comunicó. Esto no es asesoramiento legal (inteligencia artificial en seguros).
 - **El equipo comercial.** La encuesta de Autologica dice que la IA no se ve como amenaza al empleo en un negocio que sigue siendo muy «humano».
 
 ## Cómo empezar sin cambiar tu DMS

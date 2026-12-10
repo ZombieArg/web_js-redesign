@@ -129,11 +129,6 @@ function inline(text: string, keyPrefix = ""): ReactNode[] {
   return nodes;
 }
 
-/** El lead de la nota es texto plano salvo marcas inline (`*cursiva*`). */
-export function ArticleInline({ text }: { text: string }) {
-  return <>{inline(text)}</>;
-}
-
 export function ArticleBody({ blocks }: { blocks: Block[] }) {
   return <div className="blog-prose">
     {blocks.map((block, index) => {
