@@ -2,6 +2,8 @@ Esta guía responde cómo elegir una consultora de inteligencia artificial cuand
 
 También vas a encontrar diez preguntas literales para copiar en un mail antes de firmar, y lo que debería entregarte un diagnóstico inicial.
 
+La guía está pensada para empresas que contratan en Argentina: toma en cuenta canales como WhatsApp y Mercado Libre, el marco de la [Ley 25.326](https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion) de protección de datos personales y el trabajo en tu zona horaria.
+
 Todo empieza antes de la primera reunión, con el problema que querés resolver.
 
 ## Antes de buscar: qué problema querés resolver
@@ -42,6 +44,8 @@ La metodología de [implementación de inteligencia artificial](/servicios/consu
 
 El equipo técnico define quién construye el sistema y, sobre todo, quién lo mantiene cuando ya está operando. Pedí nombres y perfiles, y preguntá qué parte se subcontrata: los modelos, los datos y el proceso cambian después de la entrega.
 
+Como referencia, Data Voices publica el perfil de sus dos co-fundadores y [describe al equipo que construye y mantiene los sistemas](/nosotros).
+
 ### 4\. Propiedad del código, los datos y las cuentas
 
 Al terminar el proyecto, el código, los datos y las cuentas tienen que tener un dueño definido por contrato. Eso incluye el repositorio, la base de conocimiento, los registros de uso y las claves de los proveedores de modelos.
@@ -77,6 +81,20 @@ Antes de firmar, mandá estas diez preguntas por escrito y compará las respuest
 
 En la pregunta 7 conviene pedir mecanismos concretos: revisión humana antes de publicar una respuesta, registro de cada ejecución o un criterio explícito para que el sistema diga “no sé”.
 
+## ¿Consultora o agencia de IA?
+
+Una consultora de IA diagnostica, diseña e implementa con criterio de negocio, mientras que una agencia de IA ejecuta piezas o herramientas que el cliente ya definió.
+
+Las dos cumplen funciones distintas. Si ya sabés qué querés construir y tenés quien lo especifique, una agencia puede alcanzar. Si todavía tenés que decidir qué proceso atacar, con qué datos y cómo medirlo, necesitás que alguien haga ese trabajo antes de ejecutar.
+
+## ¿Local o global?
+
+Una consultora local te da idioma, zona horaria y conocimiento del contexto regulatorio y de negocio en Argentina; una firma global te da escala y presencia en varios países.
+
+Para una empresa de 25 a 100 personas, lo local pesa en el día a día: reuniones en tu horario y un equipo que conoce los canales que usan tus clientes, de WhatsApp a Mercado Libre. El marco legal también cuenta, porque el tratamiento de datos personales en Argentina se rige por la [Ley 25.326](https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion).
+
+Una firma global conviene cuando el proyecto abarca varios países con un mismo estándar. En los dos casos aplican los mismos siete criterios.
+
 ## Señales de alerta
 
 Seis señales justifican descartar una propuesta o, como mínimo, pedir explicaciones antes de seguir.
@@ -88,19 +106,7 @@ Seis señales justifican descartar una propuesta o, como mínimo, pedir explicac
 - **Depende de una sola plataforma y no explica por qué.** Elegirla antes del diagnóstico deja el proyecto atado a ella.
 - **Presenta casos sin nombre ni detalle verificable.** Sin sector, sin estado del sistema y sin un dato concreto, un caso se parece mucho a una promesa.
 
-## ¿Consultora o agencia de IA?
-
-Una consultora de IA diagnostica, diseña e implementa con criterio de negocio, mientras que una agencia de IA ejecuta piezas o herramientas que el cliente ya definió.
-
-Las dos cumplen funciones distintas. Si ya sabés qué querés construir y tenés quien lo especifique, una agencia puede alcanzar. Si todavía tenés que decidir qué proceso atacar, con qué datos y cómo medirlo, necesitás que alguien haga ese trabajo antes de ejecutar.
-
-## ¿Local o global?
-
-Una consultora local te da idioma, zona horaria y conocimiento del contexto regulatorio y de negocio en Argentina; una firma global te da escala y presencia en varios países.
-
-Para una empresa mediana argentina, lo local pesa en el día a día: reuniones en tu horario y un equipo que conoce los canales que usan tus clientes, de WhatsApp a Mercado Libre. El marco legal también cuenta, porque el tratamiento de datos personales en Argentina se rige por la [Ley 25.326](https://www.argentina.gob.ar/normativa/nacional/ley-25326-64790/actualizacion).
-
-Una firma global conviene cuando el proyecto abarca varios países con un mismo estándar. En los dos casos aplican los mismos siete criterios.
+Si ya viste un piloto que no avanzó, la nota sobre [por qué los pilotos no llegan a producción](/blog/por-que-fallan-los-proyectos-de-ia) explica qué los frena.
 
 ## Qué debería incluir un buen diagnóstico inicial
 
@@ -131,6 +137,10 @@ Sus [casos publicados](/casos) muestran el tipo de prueba que conviene pedirle a
 
 Elegí la consultora que pueda mostrarte casos funcionando en producción, un método por escrito desde el diagnóstico hasta la implementación, un contrato que diga quién es dueño del código, los datos y las cuentas, y la métrica de negocio con la que se va a medir el resultado. Si falta alguna de esas pruebas, seguí comparando.
 
+### ¿Cómo comparo propuestas de consultoras de IA?
+
+Armá una tabla con los siete criterios y una columna por consultora, y pedí la misma prueba a cada una: caso en producción, etapas por escrito, quién mantiene el sistema, de quién es el código, métrica de negocio y manejo de datos sensibles. Si una consultora no puede completar una celda con evidencia, ahí está la diferencia.
+
 ### ¿Qué diferencia hay entre una consultora y una agencia de IA?
 
 Una consultora de IA diagnostica el proceso, diseña la solución y la implementa con criterio de negocio hasta dejarla operando. Una agencia de IA ejecuta piezas o herramientas que el cliente ya definió. Si todavía tenés que decidir qué proceso atacar, con qué datos y cómo medirlo, ese trabajo previo es el de una consultora.
@@ -139,9 +149,13 @@ Una consultora de IA diagnostica el proceso, diseña la solución y la implement
 
 Preguntá si pueden mostrarte un sistema funcionando hoy, qué etapas tiene el proyecto, quién construye y quién mantiene, de quién son el código, los datos y las cuentas al terminar, qué métrica se va a mover, qué pasa si el modelo responde mal y qué queda del sistema si dejan de trabajar juntos. Pedí las respuestas por escrito.
 
+### ¿Qué datos debería pedirme una consultora de IA?
+
+Antes de proponer algo, una consultora tiene que preguntarte cómo funciona hoy el proceso, qué datos existen y en qué formato, con qué sistemas se conectan y quién tiene permisos sobre cada uno. Desconfiá si pide migrar todo antes de empezar o si cierra un alcance sin haber visto tus datos.
+
 ### ¿Conviene una consultora local o una firma global?
 
-Para una empresa mediana en Argentina, una consultora local simplifica el día a día: mismo idioma, misma zona horaria y conocimiento del contexto regulatorio y de negocio. Una firma global conviene cuando el proyecto abarca varios países con un mismo estándar. En los dos casos, evaluala con los mismos criterios.
+Para empresas de 25 a 100 personas en Argentina, una consultora local simplifica el día a día: mismo idioma, misma zona horaria y conocimiento del contexto regulatorio y de negocio. Una firma global conviene cuando el proyecto abarca varios países con un mismo estándar. En los dos casos, evaluala con los mismos criterios.
 
 ### ¿Qué errores comunes cometen las empresas al contratar una consultoría de IA?
 
@@ -157,7 +171,19 @@ Tiene que quedar escrito en el contrato antes de firmar: de quién es el código
 
 
 
-## Cómo decidir entre las propuestas que tenés en la mesa
+## Cómo comparar propuestas de consultoras de IA lado a lado
+
+Para comparar dos o tres propuestas, completá la misma tabla con los siete criterios y pedí la misma prueba a cada consultora. Si una no puede completar una celda con evidencia, ahí está la diferencia. Por ejemplo, en «Casos en producción» anotá el sistema que funciona hoy, el sector y el estado en que quedó.
+
+| Criterio | Qué completar | Consultora A | Consultora B | Consultora C |
+|---|---|---|---|---|
+| 1. Casos en producción | Sistema que funciona hoy, sector y estado | | | |
+| 2. Método | Etapas por escrito y entregable de cada una | | | |
+| 3. Equipo técnico propio | Quién construye y quién mantiene | | | |
+| 4. Propiedad del código, los datos y las cuentas | Cláusula que dice de quién es cada cosa | | | |
+| 5. Integración con lo que ya tenés | Sistemas y datos con los que se conecta | | | |
+| 6. Medición | Métrica de negocio y cómo se reporta | | | |
+| 7. Seguridad y datos sensibles | Permisos, registro de uso y qué hace cuando no sabe | | | |
 
 Quedate con la consultora que responda por escrito las diez preguntas y muestre al menos un caso en producción con detalle verificable. Si dos propuestas empatan, elegí la que mejor defina la métrica y el dueño del código: son los dos puntos más difíciles de corregir después de firmar.
 
