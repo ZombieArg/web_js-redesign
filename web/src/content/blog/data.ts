@@ -1,7 +1,7 @@
 import type { TranslationStatus } from "../types";
 import { NOINDEX_ALL } from "@/lib/constants";
 
-export type BlogCategory = "proveedores" | "agentes" | "implementacion";
+export type BlogCategory = "proveedores" | "agentes" | "implementacion" | "industria";
 
 export interface BlogCopy {
   slug: string;
@@ -184,6 +184,30 @@ export const blogPosts: BlogItem[] = [
       dateModified: "2026-11-25",
     },
   },
+  {
+    slug: "ia-para-concesionarias",
+    title: "IA para concesionarias: qué automatizar primero en ventas, posventa y planes de ahorro",
+    seoTitle: "IA para concesionarias: qué automatizar primero",
+    breadcrumbTitle: "IA para concesionarias",
+    excerpt: "Qué conviene automatizar primero en una concesionaria: leads, posventa, entregas y planes de ahorro, con casos argentinos y cómo integrarlo al CRM y al DMS.",
+    lead: "La IA para concesionarias rinde más cuando se aplica primero a la atención y calificación de leads y al recontacto de posventa con turnos de taller, conectados al CRM y al DMS. Después vienen los avisos de estado de entrega y patentamiento y la explicación de la cuota del plan de ahorro. El límite no es la IA: es la integración con los sistemas que ya usás.",
+    category: "industria", authors: ["juanma", "eduardo"], readingMinutes: 13, translationStatus: "live",
+    isPublished: true,
+    // Confirmada. dateModified = datePublished.
+    datePublished: "2026-12-11",
+    dateModified: "2026-12-11",
+    en: {
+      slug: "ai-for-car-dealerships",
+      title: "AI for car dealerships: what to automate first in sales, after-sales and savings plans",
+      seoTitle: "AI for Car Dealerships: What to Automate First",
+      breadcrumbTitle: "AI for car dealerships",
+      excerpt: "What to automate first in a car dealership: leads, after-sales, deliveries and savings plans, with Argentine cases and how to connect it to your CRM and DMS.",
+      lead: "AI for car dealerships pays off most when it's applied first to lead response and qualification and to after-sales follow-up with service appointments, connected to the CRM and the DMS. Next come delivery and registration status notices and explaining the auto savings plan installment. The real limit is integration with the systems you already use.",
+      // Confirmada. dateModified = datePublished.
+      datePublished: "2026-12-11",
+      dateModified: "2026-12-11",
+    },
+  },
 ];
 
 const CONFIRMED_ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?$/;
@@ -208,11 +232,13 @@ export const blogCategoryLabels: Record<BlogCategory, string> = {
   proveedores: "Evaluar proveedores",
   agentes: "Agentes y asistentes",
   implementacion: "Implementación",
+  industria: "IA por industria",
 };
 const blogCategoryLabelsEn: Record<BlogCategory, string> = {
   proveedores: "Evaluating vendors",
   agentes: "AI agents and assistants",
   implementacion: "Implementation",
+  industria: "AI by industry",
 };
 export function blogCategoryLabel(locale: string, category: BlogCategory) {
   return locale === "en" ? blogCategoryLabelsEn[category] : blogCategoryLabels[category];
@@ -221,6 +247,7 @@ export const blogCategoryTrackingValue: Record<BlogCategory, string> = {
   proveedores: "evaluar-proveedores",
   agentes: "agentes-asistentes",
   implementacion: "implementacion",
+  industria: "ia-por-industria",
 };
 
 export const blogAuthors = {

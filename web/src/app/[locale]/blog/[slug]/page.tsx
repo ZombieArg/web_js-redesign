@@ -29,6 +29,10 @@ const relatedServices: Record<"es" | "en", Record<BlogCategory, { href: "/servic
       { href: "/servicios/consultoria", slug: "consultoria", label: "Implementación de inteligencia artificial" },
       { href: "/servicios/ia-sobre-datos", slug: "ia-sobre-datos", label: "Inteligencia artificial aplicada a tus procesos y datos" },
     ],
+    industria: [
+      { href: "/servicios/asistentes-ia", slug: "asistentes-ia", label: "Agentes de IA para empresas" },
+      { href: "/servicios/consultoria", slug: "consultoria", label: "Implementación de inteligencia artificial" },
+    ],
   },
   en: {
     proveedores: [
@@ -42,6 +46,10 @@ const relatedServices: Record<"es" | "en", Record<BlogCategory, { href: "/servic
     implementacion: [
       { href: "/servicios/consultoria", slug: "consultoria", label: "AI implementation" },
       { href: "/servicios/ia-sobre-datos", slug: "ia-sobre-datos", label: "Artificial intelligence applied to your processes and data" },
+    ],
+    industria: [
+      { href: "/servicios/asistentes-ia", slug: "asistentes-ia", label: "AI agents for businesses" },
+      { href: "/servicios/consultoria", slug: "consultoria", label: "AI implementation" },
     ],
   },
 };
