@@ -1,7 +1,7 @@
 import type { TranslationStatus } from "../types";
 import { NOINDEX_ALL } from "@/lib/constants";
 
-export type BlogCategory = "proveedores" | "agentes" | "implementacion";
+export type BlogCategory = "proveedores" | "agentes" | "implementacion" | "industria";
 
 export interface BlogCopy {
   slug: string;
@@ -55,17 +55,17 @@ export const blogPosts: BlogItem[] = [
   {
     slug: "como-elegir-consultora-inteligencia-artificial",
     title: "Cómo elegir una consultora de IA para tu empresa: criterios, preguntas y señales de alerta",
-    seoTitle: "Cómo elegir una consultora de inteligencia artificial",
+    seoTitle: "Cómo elegir una consultora de IA: 7 criterios",
     breadcrumbTitle: "Cómo elegir una consultora de IA",
-    excerpt: "Criterios, preguntas para hacer antes de firmar y señales de alerta para elegir una consultora de IA. Sin rankings ni promesas: cómo evaluar con evidencia.",
+    excerpt: "Elegir una consultora de IA: 7 criterios con la prueba que pedir, 10 preguntas para mandar antes de firmar y señales de alerta. Para empresas de Argentina.",
     lead: "Elegir una consultora de IA es verificar cuatro cosas: casos en producción, no demos; un método para pasar del diagnóstico a la implementación; claridad sobre quién es dueño del código y de los datos; y cómo se mide el resultado. Si una consultora no puede mostrarte las cuatro con evidencia, seguí buscando.",
     category: "proveedores", authors: ["juanma"], readingMinutes: 11, translationStatus: "live",
     // publishedAt 2026-10-27 (BLOG_PUBLICATION_DATE) y modifiedAt 2026-10-31:
     // Valor histórico. No se emite: la fecha publicada es datePublished/dateModified.
     ...publicationFor(), modifiedAt: "2026-10-31",
-    // Confirmada. dateModified = datePublished.
+    // Confirmada. datePublished queda; dateModified del refresh.
     datePublished: "2026-10-31",
-    dateModified: "2026-10-31",
+    dateModified: "2026-12-11",
     en: {
       slug: "how-to-choose-ai-consulting-firm",
       title: "How to Choose an AI Consulting Firm: 7 Criteria and the Questions to Ask Before You Sign",
@@ -81,17 +81,17 @@ export const blogPosts: BlogItem[] = [
   {
     slug: "agente-de-ia-vs-chatbot",
     title: "Agente de IA vs chatbot: diferencias reales y cómo decidir qué necesita tu empresa",
-    seoTitle: "Agente de IA vs chatbot: diferencias y cómo decidir",
+    seoTitle: "Agente de IA vs chatbot: cuál necesita tu empresa",
     breadcrumbTitle: "Agente de IA vs chatbot",
-    excerpt: "Un chatbot responde; un agente de IA resuelve un paso del proceso. Cinco criterios para decidir qué necesita tu empresa y cuándo alcanza con un chatbot.",
+    excerpt: "Un chatbot responde; un agente de IA consulta tu sistema y ejecuta una acción. 5 criterios para decidir cuál necesita tu empresa y cuándo basta un chatbot.",
     lead: "Un chatbot responde preguntas; un agente de IA resuelve un paso del proceso: consulta una fuente de verdad y ejecuta una acción, como agendar o cargar un pedido. Si solo necesitás informar, alcanza con un chatbot. Si alguien de tu equipo hace de puente entre un canal y un sistema, necesitás un agente.",
     category: "agentes", authors: ["juanma", "eduardo"], readingMinutes: 10, translationStatus: "live",
     // publishedAt 2026-10-27 (BLOG_PUBLICATION_DATE) y modifiedAt 2026-10-31:
     // Valor histórico. No se emite: la fecha publicada es datePublished/dateModified.
     ...publicationFor(), modifiedAt: "2026-10-31",
-    // Confirmada. dateModified = datePublished.
+    // Confirmada. datePublished queda; dateModified del refresh.
     datePublished: "2026-10-31",
-    dateModified: "2026-10-31",
+    dateModified: "2026-12-11",
     en: {
       slug: "ai-agent-vs-chatbot",
       title: "AI agent vs chatbot: the real differences and how to decide what your company needs",
@@ -184,6 +184,30 @@ export const blogPosts: BlogItem[] = [
       dateModified: "2026-11-25",
     },
   },
+  {
+    slug: "ia-para-concesionarias",
+    title: "IA para concesionarias: qué automatizar primero en ventas, posventa y planes de ahorro",
+    seoTitle: "IA para concesionarias: qué automatizar primero",
+    breadcrumbTitle: "IA para concesionarias",
+    excerpt: "Qué conviene automatizar primero en una concesionaria: leads, posventa, entregas y planes de ahorro, con casos argentinos y cómo integrarlo al CRM y al DMS.",
+    lead: "La IA para concesionarias rinde más cuando se aplica primero a la atención y calificación de leads y al recontacto de posventa con turnos de taller, conectados al CRM y al DMS. Después vienen los avisos de estado de entrega y patentamiento y la explicación de la cuota del plan de ahorro. El límite no es la IA: es la integración con los sistemas que ya usás.",
+    category: "industria", authors: ["juanma", "eduardo"], readingMinutes: 13, translationStatus: "live",
+    isPublished: true,
+    // Confirmada. dateModified = datePublished.
+    datePublished: "2026-12-11",
+    dateModified: "2026-12-11",
+    en: {
+      slug: "ai-for-car-dealerships",
+      title: "AI for car dealerships: what to automate first in sales, after-sales and savings plans",
+      seoTitle: "AI for Car Dealerships: What to Automate First",
+      breadcrumbTitle: "AI for car dealerships",
+      excerpt: "What to automate first in a car dealership: leads, after-sales, deliveries and savings plans, with Argentine cases and how to connect it to your CRM and DMS.",
+      lead: "AI for car dealerships pays off most when it's applied first to lead response and qualification and to after-sales follow-up with service appointments, connected to the CRM and the DMS. Next come delivery and registration status notices and explaining the auto savings plan installment. The real limit is integration with the systems you already use.",
+      // Confirmada. dateModified = datePublished.
+      datePublished: "2026-12-11",
+      dateModified: "2026-12-11",
+    },
+  },
 ];
 
 const CONFIRMED_ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?$/;
@@ -208,11 +232,13 @@ export const blogCategoryLabels: Record<BlogCategory, string> = {
   proveedores: "Evaluar proveedores",
   agentes: "Agentes y asistentes",
   implementacion: "Implementación",
+  industria: "IA por industria",
 };
 const blogCategoryLabelsEn: Record<BlogCategory, string> = {
   proveedores: "Evaluating vendors",
   agentes: "AI agents and assistants",
   implementacion: "Implementation",
+  industria: "AI by industry",
 };
 export function blogCategoryLabel(locale: string, category: BlogCategory) {
   return locale === "en" ? blogCategoryLabelsEn[category] : blogCategoryLabels[category];
@@ -221,6 +247,7 @@ export const blogCategoryTrackingValue: Record<BlogCategory, string> = {
   proveedores: "evaluar-proveedores",
   agentes: "agentes-asistentes",
   implementacion: "implementacion",
+  industria: "ia-por-industria",
 };
 
 export const blogAuthors = {

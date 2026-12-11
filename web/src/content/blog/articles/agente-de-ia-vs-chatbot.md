@@ -2,7 +2,7 @@ Esta comparación de agente de IA vs chatbot sirve para decidir qué implementar
 
 También vas a encontrar la parte que un vendedor de bots no escribe: cuándo alcanza con un chatbot y cuándo un agente no vale la pena. Primero, qué es cada cosa.
 
-## Qué es un chatbot y qué es un agente de IA
+## Qué es un chatbot, un asistente de IA y un agente de IA
 
 Un chatbot con IA conversa en lenguaje natural y responde sobre una base de conocimiento. Un agente de IA da un paso más: toma un pedido, consulta el sistema que tiene la respuesta y ejecuta una acción acotada, como agendar, responder, filtrar candidatos o activar un flujo, dentro de los permisos que alguien definió.
 
@@ -13,6 +13,24 @@ En la práctica hay tres niveles:
 3. Agente de IA: consulta sistemas y ejecuta acciones con permisos.
 
 La definición que usa Data Voices para sus [agentes de IA para empresas](/servicios/asistentes-ia) lo resume así: un agente conecta un canal (WhatsApp, web o interno) con datos y acciones. Lo que separa los niveles es qué puede hacer el sistema después de entender el pedido.
+
+### ¿Qué es un chatbot?
+
+Un chatbot es un programa que conversa con una persona en lenguaje natural y responde con lo que dice su base de conocimiento. No ejecuta acciones en tus sistemas. Alcanza cuando la respuesta está en un documento estable, como horarios, requisitos o políticas. Si hace falta consultar un sistema y ejecutar algo, el paso siguiente es un agente.
+
+### Autonomía, herramientas y memoria
+
+Otras definiciones de agente hablan de autonomía, herramientas y memoria. Acá son concretas: la autonomía es lo que el agente ejecuta sin supervisión; las herramientas, los sistemas que consulta o en los que escribe, como un CRM o un catálogo; la memoria, el historial de la conversación que el agente conserva y le pasa a la persona cuando deriva. Todo dentro de los permisos que alguien definió.
+
+## Chatbot, asistente de IA y agente: qué cambia
+
+Chatbot, asistente de IA y agente se distinguen por quién decide el paso siguiente. El chatbot informa y la persona decide. El asistente ayuda a una persona a hacer una tarea, como redactar, resumir o buscar, y ella decide qué hacer con el resultado. El agente toma el pedido, consulta el sistema y ejecuta una acción acotada con permisos.
+
+| | Qué hace | Quién decide el paso siguiente | Ejemplo |
+|---|---|---|---|
+| Chatbot | Responde preguntas con una base de conocimiento | La persona que pregunta | Consultar horarios o requisitos de un trámite |
+| Asistente de IA | Ayuda a una persona a hacer una tarea | La persona que lo usa | Redactar un mail o resumir un documento |
+| Agente de IA | Consulta un sistema y ejecuta una acción acotada | El agente, dentro de los permisos definidos | Tomar un pedido por WhatsApp y cargarlo en el sistema |
 
 ## Las diferencias en una tabla: cinco criterios para decidir
 
@@ -57,6 +75,10 @@ El caso del proceso sin escribir merece atención aparte: si el proceso no está
 
 Un agente sí aplica cuando se cumplen tres condiciones publicadas en la matriz de viabilidad de Data Voices: el pedido se repite, la respuesta vive en un sistema que ya tienen y hay una persona que hoy hace de puente y no debería.
 
+### Un ejemplo hipotético: una distribuidora y sus choferes
+
+Imaginá una distribuidora. Un chofer escribe por WhatsApp que entregó un pedido con el remito firmado y que el cliente observó un faltante. Un chatbot genérico puede informar los horarios de entrega, pero no tiene dónde registrar esa novedad. Un agente consulta el sistema de reparto, asocia el mensaje con la entrega correcta, registra la novedad y, si algo no coincide, deriva a una persona del equipo con el contexto de la conversación. El canal es el mismo. Cambian la fuente de verdad, las acciones permitidas y el escalamiento.
+
 ## ¿Agente de IA o automatización tradicional?
 
 Una automatización tradicional, como un RPA o un workflow, sigue reglas fijas: la misma entrada recorre siempre el mismo camino. Un agente de IA interpreta pedidos en lenguaje natural y elige entre acciones permitidas. Si el proceso es siempre igual y los datos llegan estructurados, lo determinista suele ser más simple de construir, auditar y mantener.
@@ -82,6 +104,8 @@ Sí: un chatbot se convierte en agente cuando se le suman una fuente de verdad, 
 
 Es la postura que Data Voices publica sobre su producto: “Cecilia puede ser las dos cosas; el diseño define cuál”. Conviene evolucionar por etapas: primero el chatbot sobre la base de conocimiento, después una acción de bajo riesgo con su medición, y recién ahí acciones de más impacto.
 
+Si además estás decidiendo con qué construirlo, la nota sobre [no-code vs desarrollo a medida](/blog/no-code-vs-desarrollo-a-medida-ia) compara los tres caminos para un proyecto de IA.
+
 ## Tres ejemplos de agentes construidos por Data Voices
 
 Data Voices publica tres agentes que muestran cómo se aplican los cinco criterios: Cecilia sobre WhatsApp, el Real Time Interview Agent para entrevistas de RR. HH. y Agent Launcher para tareas de análisis repetitivas. Cada uno resuelve un paso distinto, con su propia fuente de verdad, sus acciones permitidas y su forma de medir.
@@ -97,6 +121,14 @@ El [Real Time Interview Agent](/casos/real-time-interview-agent) procesa el audi
 ### ¿Qué diferencia hay entre un chatbot y un agente de IA?
 
 Un chatbot responde preguntas en lenguaje natural sobre una base de conocimiento. Un agente de IA resuelve un paso del proceso: consulta el sistema que tiene la respuesta real, como un CRM o un catálogo, y ejecuta una acción permitida, como agendar o cargar un pedido. Además tiene definido cuándo deriva a una persona y cómo se mide.
+
+### ¿Qué es un chatbot?
+
+Un chatbot es un programa que conversa en lenguaje natural y responde con lo que dice una base de conocimiento, como un documento de políticas. No ejecuta acciones en tus sistemas. Alcanza cuando las consultas son informativas y la respuesta está en un documento estable. Si hay que consultar un sistema y ejecutar algo, hace falta un agente.
+
+### ¿Cuál es la diferencia entre un chatbot, un asistente de IA y un agente?
+
+Un chatbot responde preguntas con una base de conocimiento. Un asistente de IA ayuda a una persona a redactar, resumir o buscar, y esa persona decide qué hacer con el resultado. Un agente de IA toma el pedido, consulta el sistema y ejecuta una acción dentro de permisos definidos. La clave es quién decide el paso siguiente.
 
 ### ¿Es mejor un agente de IA que un chatbot?
 
