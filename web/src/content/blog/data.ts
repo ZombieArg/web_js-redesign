@@ -208,6 +208,30 @@ export const blogPosts: BlogItem[] = [
       dateModified: "2026-12-11",
     },
   },
+  {
+    slug: "inteligencia-artificial-en-prepagas",
+    title: "Inteligencia artificial en prepagas: qué automatizar primero y cómo empezar",
+    seoTitle: "IA en prepagas: qué automatizar primero",
+    breadcrumbTitle: "Inteligencia artificial en prepagas",
+    excerpt: "Qué procesos de una prepaga conviene automatizar primero, qué ya hizo el mercado argentino y qué exige la ley con los datos de salud.",
+    lead: "En una prepaga conviene automatizar primero las consultas repetitivas del afiliado (estado de trámites, facturas, cartilla) y después reintegros y autorizaciones, con auditoría humana. Son procesos administrativos, de alto volumen y con antecedentes en el mercado argentino. Los actos clínicos no se automatizan, y los datos de salud tienen protección especial por ley.",
+    category: "industria", authors: ["juanma", "eduardo"], readingMinutes: 13, translationStatus: "live",
+    isPublished: true,
+    // Confirmada. dateModified = datePublished.
+    datePublished: "2026-12-15",
+    dateModified: "2026-12-15",
+    en: {
+      slug: "artificial-intelligence-in-prepaid-health-plans",
+      title: "Artificial intelligence in prepaid health plans: what to automate first and how to start",
+      seoTitle: "AI in Prepaid Health Plans: Where to Start",
+      breadcrumbTitle: "AI in prepaid health plans",
+      excerpt: "Which processes a prepaid health plan should automate first, what the Argentine market has already done, and what the law requires when health data is involved.",
+      lead: "In a prepaid health plan (*prepaga*), automate first the repetitive member requests (request status, invoices, provider directory), then reimbursements and authorizations, with human review. These are administrative, high-volume processes with precedents in the Argentine market. Clinical acts are not automated, and health data has special protection under the law.",
+      // Confirmada. dateModified = datePublished.
+      datePublished: "2026-12-15",
+      dateModified: "2026-12-15",
+    },
+  },
 ];
 
 const CONFIRMED_ISO_DATE = /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})?)?$/;
