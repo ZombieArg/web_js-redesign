@@ -6,7 +6,7 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { HeadJsonLd } from "@/components/seo/HeadJsonLd";
 import { TranslationPendingNotice } from "@/components/ui/TranslationPendingNotice";
-import { ArticleBody, articleFaqSection, articleSections, readArticle } from "@/content/blog/markdown";
+import { ArticleBody, ArticleInline, articleFaqSection, articleSections, readArticle } from "@/content/blog/markdown";
 import { BLOG_PUBLIC, blogAuthor, blogCategoryLabel, blogCategoryTrackingValue, blogCopy, blogPostForSlug, confirmedEditorialDate, publishedBlogPosts, visibleBlogPosts, type BlogCategory } from "@/content/blog/data";
 import { buildMetadata, localizedUrl } from "@/lib/seo/metadata";
 import { buildBlogGraph } from "@/lib/seo/graphs/blog";
@@ -131,7 +131,7 @@ export default async function Page({ params }: Props) {
               return <span key={author}>{index > 0 && " "}<Link href="/nosotros" className="font-semibold text-brand-navy underline underline-offset-2">{meta.shortName}</Link>{author === "juanma" && ` (${meta.name})`}, {meta.jobTitle}{meta.credentials && `. ${meta.credentials}`}{index === post.authors.length - 1 ? "." : ";"}</span>;
             })} <span className="mx-2 text-slate-gray">·</span> {post.readingMinutes} {english ? "min read" : "min de lectura"}</p>
             <div className="mt-8 rounded-sm border-l-4 border-brand-navy bg-white p-6 shadow-card">
-              <p className="text-body-lg leading-relaxed text-brand-navy">{copy.lead}</p>
+              <p className="text-body-lg leading-relaxed text-brand-navy"><ArticleInline text={copy.lead} /></p>
             </div>
             {introBlocks.length > 0 && <div className="mt-8"><ArticleBody blocks={introBlocks} /></div>}
             <nav className="mt-5 text-body-md text-brand-navy" aria-label={english ? "In this guide" : "En esta guía"}>
